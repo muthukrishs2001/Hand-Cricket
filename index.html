@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Cricket - Home</title>
+    <link rel="stylesheet" href="./index.css" type="text/css" />
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- Animated Stadium Background + Optional Video -->
+        <div class="stadium-bg">
+            <video class="bg-video" autoplay muted loop playsinline>
+                <source src="cricket-bg.mp4" type="video/mp4" />
+            </video>
+            <div class="floodlight left-light"></div>
+            <div class="floodlight right-light"></div>
+            <div class="stadium-overlay"></div>
+        </div>
+
+        <!-- Main Content Card -->
+        <main class="glass-card home-card animate-entrance">
+            <div class="badge-pill">🏏 CHAMPIONSHIP EDITION</div>
+            <h1 class="game-title">HAND CRICKET</h1>
+
+            <div class="summary-box">
+                <p>
+                    Step onto the pitch for a high-voltage <strong>3-Wicket Batting Showdown</strong>!
+                    Pick numbers from <strong>1 to 6</strong> to smash runs against the Computer.
+                </p>
+                <p>
+                    Match the Computer's number and you're <strong>OUT</strong>! Build your custom
+                    3-player squad or jump straight into the stadium.
+                </p>
+            </div>
+
+            <div class="action-group">
+                <button id="btnMakeTeam" class="btn btn-primary">
+                    <span>⚡ Make Your Team</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="./game.js"></script>
+</body>
+
+</html>

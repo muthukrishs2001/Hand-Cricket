@@ -1,0 +1,720 @@
+/* =========================================
+   1. RESET & FLUID VARIABLES
+   ========================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-deep: #060d1f;
+    --card-bg: rgba(13, 25, 52, 0.82);
+    --card-border: rgba(56, 189, 248, 0.28);
+    --primary-gold: #fbbf24;
+    --primary-orange: #f97316;
+    --accent-cyan: #22d3ee;
+    --accent-emerald: #10b981;
+    --accent-rose: #f43f5e;
+    --text-light: #f8fafc;
+    --text-muted: #cbd5e1;
+    --shadow-glow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 25px rgba(34, 211, 238, 0.15);
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-light);
+    background-color: var(--bg-deep);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. OUTER WRAPPER & STADIUM BACKGROUND
+   ========================================= */
+.app-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3% 4%;
+    overflow: hidden;
+}
+
+.stadium-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.2) 0%, transparent 45%),
+        linear-gradient(160deg, #040914 0%, #0b1938 50%, #061426 100%);
+    overflow: hidden;
+}
+
+.bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.24;
+    pointer-events: none;
+}
+
+/* Animated Stadium Floodlight Beams */
+.floodlight {
+    position: absolute;
+    top: -15%;
+    width: 55%;
+    height: 85%;
+    pointer-events: none;
+    filter: blur(35px);
+    opacity: 0.45;
+    animation: sweepBeam 8s ease-in-out infinite alternate;
+}
+
+.left-light {
+    left: -10%;
+    background: conic-gradient(from 125deg at 20% 10%, transparent 0deg, rgba(34, 211, 238, 0.32) 25deg, transparent 55deg);
+}
+
+.right-light {
+    right: -10%;
+    background: conic-gradient(from 200deg at 80% 10%, transparent 0deg, rgba(251, 191, 36, 0.28) 25deg, transparent 55deg);
+    animation-delay: 2s;
+}
+
+/* Subtle Pitch Grid Overlay */
+.stadium-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 6% 6%;
+    backdrop-filter: blur(4px);
+}
+
+/* =========================================
+   3. GLASSMORPHISM MAIN CARDS
+   ========================================= */
+.glass-card {
+    position: relative;
+    z-index: 2;
+    width: 94%;
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: 22px;
+    padding: 4% 4.5%;
+    box-shadow: var(--shadow-glow);
+    backdrop-filter: blur(14px);
+    text-align: center;
+}
+
+.animate-entrance {
+    animation: cardPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* =========================================
+   4. TYPOGRAPHY & BADGES
+   ========================================= */
+.badge-pill {
+    display: inline-block;
+    padding: 1.2% 4%;
+    margin-bottom: 2.5%;
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.14);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    color: var(--accent-cyan);
+    font-size: clamp(0.72rem, 1.8vw, 0.9rem);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.game-title {
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffffff 0%, #fbbf24 50%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 6px 24px rgba(251, 191, 36, 0.25);
+    margin-bottom: 2.5%;
+}
+
+.compact-title {
+    font-size: clamp(1.5rem, 4.2vw, 2.5rem);
+    margin-bottom: 1.5%;
+}
+
+.page-heading {
+    font-size: clamp(1.6rem, 4.5vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--primary-gold);
+    margin-bottom: 1.5%;
+}
+
+.sub-text {
+    color: var(--text-muted);
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    margin-bottom: 4%;
+}
+
+/* =========================================
+   5. HOME PAGE SUMMARY & BUTTONS
+   ========================================= */
+.summary-box {
+    width: 100%;
+    background: rgba(6, 13, 31, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 3.5% 4%;
+    margin-bottom: 4.5%;
+    line-height: 1.65;
+    color: var(--text-muted);
+    font-size: clamp(0.92rem, 2.1vw, 1.1rem);
+}
+
+.summary-box p + p {
+    margin-top: 2%;
+}
+
+.summary-box strong {
+    color: var(--primary-gold);
+}
+
+.action-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3.2% 5%;
+    border: none;
+    border-radius: 14px;
+    font-size: clamp(0.98rem, 2.2vw, 1.15rem);
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-orange) 100%);
+    color: #090d16;
+    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 12px 30px rgba(251, 191, 36, 0.55);
+    filter: brightness(1.06);
+}
+
+.btn-primary:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #0284c7 0%, #22d3ee 100%);
+    color: #04101f;
+    box-shadow: 0 8px 24px rgba(34, 211, 238, 0.35);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 12px 30px rgba(34, 211, 238, 0.55);
+    filter: brightness(1.06);
+}
+
+.btn-secondary:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-back {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-muted);
+    font-size: clamp(0.85rem, 1.9vw, 0.98rem);
+    padding: 2.5% 4%;
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.btn-back:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   6. TEAM SETUP INPUTS (PAGE 2)
+   ========================================= */
+.input-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 4.5%;
+    text-align: left;
+}
+
+.input-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-field label {
+    font-size: clamp(0.82rem, 1.8vw, 0.95rem);
+    font-weight: 700;
+    color: var(--accent-cyan);
+    letter-spacing: 0.5px;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 3% 3.5%;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    background: rgba(5, 11, 26, 0.8);
+    color: #ffffff;
+    font-size: clamp(0.95rem, 2.1vw, 1.08rem);
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.input-field input::placeholder {
+    color: rgba(203, 213, 225, 0.45);
+}
+
+.input-field input:focus {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+    transform: scale(1.01);
+}
+
+/* =========================================
+   7. GAMEPLAY SCOREBOARD & VS ARENA (PAGE 3)
+   ========================================= */
+.scoreboard-strip {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 3%;
+}
+
+.score-box {
+    width: 100%;
+    min-width: 0;
+    background: rgba(6, 13, 31, 0.78);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.active-batter {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+    transform: translateY(-2px);
+}
+
+.score-box.out-batter {
+    border-color: var(--accent-rose);
+    opacity: 0.7;
+}
+
+.player-tag {
+    width: 100%;
+    font-size: clamp(0.75rem, 1.8vw, 0.92rem);
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.player-runs {
+    width: 100%;
+    font-size: clamp(1.25rem, 3.4vw, 2rem);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* Status Banner */
+.match-banner {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 3%;
+    border-radius: 12px;
+    background: rgba(34, 211, 238, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    color: var(--accent-cyan);
+    font-size: clamp(0.88rem, 2.1vw, 1.08rem);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+/* YOU vs COMPUTER Arena */
+.vs-arena {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 3.5%;
+}
+
+.fighter-box {
+    flex: 1;
+    min-width: 0;
+    background: rgba(5, 11, 26, 0.82);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.user-side {
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+.computer-side {
+    border-color: rgba(244, 63, 94, 0.5);
+}
+
+.fighter-label {
+    width: 100%;
+    font-size: clamp(0.78rem, 1.9vw, 0.98rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-side .fighter-label {
+    color: var(--accent-emerald);
+}
+
+.computer-side .fighter-label {
+    color: var(--accent-rose);
+}
+
+.move-display {
+    width: 76px;
+    height: 76px;
+    max-width: 110px;
+    max-height: 110px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease;
+}
+
+.vs-badge {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+    color: #090d16;
+    font-weight: 900;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+    animation: pulseBadge 2s infinite ease-in-out;
+}
+
+/* Bottom 1 to 6 Run Buttons */
+.controls-section {
+    width: 100%;
+}
+
+.controls-hint {
+    font-size: clamp(0.75rem, 1.7vw, 0.88rem);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.run-buttons-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.run-btn {
+    width: 100%;
+    padding: 14px 0;
+    border-radius: 14px;
+    border: 2px solid rgba(34, 211, 238, 0.45);
+    background: linear-gradient(180deg, rgba(14, 116, 144, 0.45) 0%, rgba(8, 47, 73, 0.85) 100%);
+    color: #ffffff;
+    font-size: clamp(1.25rem, 3.5vw, 1.8rem);
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #083344, 0 10px 20px rgba(0, 0, 0, 0.45);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.run-btn:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-gold);
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.35) 0%, rgba(180, 83, 9, 0.85) 100%);
+    box-shadow: 0 9px 0 #78350f, 0 14px 25px rgba(251, 191, 36, 0.35);
+}
+
+.run-btn:active {
+    transform: translateY(3px) scale(0.96);
+    box-shadow: 0 2px 0 #083344, 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.run-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   8. RESULT SCORECARD PAGE (PAGE 4)
+   ========================================= */
+.final-score-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 3%;
+    margin-bottom: 4%;
+}
+
+.final-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3%;
+    padding: 3% 4%;
+    border-radius: 14px;
+    background: rgba(6, 13, 31, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.final-player-name {
+    width: 65%;
+    text-align: left;
+    font-size: clamp(0.98rem, 2.3vw, 1.2rem);
+    font-weight: 700;
+    color: var(--text-light);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.final-player-score {
+    width: 35%;
+    text-align: right;
+    font-size: clamp(1.15rem, 2.8vw, 1.5rem);
+    font-weight: 900;
+    color: var(--accent-cyan);
+    word-break: break-word;
+}
+
+.grand-total-box {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3%;
+    padding: 3.8% 4.5%;
+    margin-bottom: 4.5%;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(249, 115, 22, 0.22));
+    border: 2px solid var(--primary-gold);
+    box-shadow: 0 0 25px rgba(251, 191, 36, 0.25);
+}
+
+.grand-total-label {
+    width: 55%;
+    text-align: left;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--primary-gold);
+}
+
+.grand-total-value {
+    width: 45%;
+    text-align: right;
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    font-weight: 900;
+    color: #ffffff;
+    word-break: break-word;
+}
+
+/* =========================================
+   9. KEYFRAME ANIMATIONS
+   ========================================= */
+@keyframes cardPopIn {
+    0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes sweepBeam {
+    0% {
+        transform: rotate(-6deg) scale(1);
+    }
+
+    100% {
+        transform: rotate(6deg) scale(1.06);
+    }
+}
+
+@keyframes pulseBadge {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* =========================================
+   10. RESPONSIVE BREAKPOINTS
+   Mobile -> Tablet -> Laptop -> Desktop
+   ========================================= */
+
+/* Tablet (min-width: 600px) */
+@media (min-width: 600px) {
+    .home-card,
+    .team-card,
+    .result-card {
+        width: 78%;
+        padding: 4% 5%;
+    }
+
+    .game-container {
+        width: 88%;
+        padding: 3% 4%;
+    }
+
+    .scoreboard-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .move-display {
+        width: 92px;
+        height: 92px;
+    }
+
+    .run-buttons-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+    }
+
+    .run-btn {
+        padding: 18px 0;
+    }
+}
+
+/* Laptop (min-width: 1024px) */
+@media (min-width: 1024px) {
+    .home-card,
+    .team-card,
+    .result-card {
+        width: 54%;
+        padding: 3% 4%;
+    }
+
+    .game-container {
+        width: 68%;
+        padding: 2.5% 3.5%;
+    }
+
+    .action-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .home-card .btn {
+        width: 48%;
+    }
+}
+
+/* Large Desktop (min-width: 1440px) */
+@media (min-width: 1440px) {
+    .home-card,
+    .team-card,
+    .result-card {
+        width: 44%;
+    }
+
+    .game-container {
+        width: 56%;
+    }
+}

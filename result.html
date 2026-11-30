@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Cricket - Match Summary</title>
+    <link rel="stylesheet" href="./index.css" type="text/css" />
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- Animated Stadium Background -->
+        <div class="stadium-bg">
+            <video class="bg-video" autoplay muted loop playsinline>
+                <source src="cricket-bg.mp4" type="video/mp4" />
+            </video>
+            <div class="floodlight left-light"></div>
+            <div class="floodlight right-light"></div>
+            <div class="stadium-overlay"></div>
+        </div>
+
+        <!-- Result Summary Card -->
+        <main class="glass-card result-card animate-entrance">
+            <div class="badge-pill">🏆 INNINGS COMPLETE</div>
+            <h1 class="page-heading">MATCH SCORECARD</h1>
+
+            <div class="final-score-list">
+                <div class="final-row">
+                    <span class="final-player-name" id="finalP1Name">Player 1</span>
+                    <span class="final-player-score" id="finalP1Score">0</span>
+                </div>
+
+                <div class="final-row">
+                    <span class="final-player-name" id="finalP2Name">Player 2</span>
+                    <span class="final-player-score" id="finalP2Score">0</span>
+                </div>
+
+                <div class="final-row">
+                    <span class="final-player-name" id="finalP3Name">Player 3</span>
+                    <span class="final-player-score" id="finalP3Score">0</span>
+                </div>
+            </div>
+
+            <div class="grand-total-box">
+                <span class="grand-total-label">GRAND TOTAL</span>
+                <span class="grand-total-value" id="finalTotalScore">0</span>
+            </div>
+
+            <div class="action-group">
+                <a href="index.html" id="btnHomePage" class="btn btn-primary">
+                    <span>🏠 Home Page</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script src="./game.js"></script>
+</body>
+
+</html>

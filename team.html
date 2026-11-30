@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Cricket - Make Your Team</title>
+    <link rel="stylesheet" href="./index.css" type="text/css" />
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- Animated Stadium Background -->
+        <div class="stadium-bg">
+            <video class="bg-video" autoplay muted loop playsinline>
+                <source src="cricket-bg.mp4" type="video/mp4" />
+            </video>
+            <div class="floodlight left-light"></div>
+            <div class="floodlight right-light"></div>
+            <div class="stadium-overlay"></div>
+        </div>
+
+        <!-- Team Setup Card -->
+        <main class="glass-card team-card animate-entrance">
+            <div class="badge-pill">👥 SQUAD LINEUP</div>
+            <h1 class="page-heading">MAKE YOUR TEAM</h1>
+            <p class="sub-text">Enter your 3 batting order players below</p>
+
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="player1Input">Player 01 (Opener)</label>
+                    <input type="text" id="player1Input" placeholder="Enter Player 1 Name" maxlength="18"
+                        autocomplete="off" />
+                </div>
+
+                <div class="input-field">
+                    <label for="player2Input">Player 02 (One Down)</label>
+                    <input type="text" id="player2Input" placeholder="Enter Player 2 Name" maxlength="18"
+                        autocomplete="off" />
+                </div>
+
+                <div class="input-field">
+                    <label for="player3Input">Player 03 (Finisher)</label>
+                    <input type="text" id="player3Input" placeholder="Enter Player 3 Name" maxlength="18"
+                        autocomplete="off" />
+                </div>
+            </div>
+
+            <div class="action-group">
+                <button type="button" id="btnStartMatch" class="btn btn-primary">
+                    <span>🏏 Start Match</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="./game.js"></script>
+</body>
+
+</html>

@@ -83,198 +83,276 @@ let currentPlayer = 1;
 function runCount(userChoice) {
 
     let random = Math.floor(Math.random() * 6) + 1;
+    let computer = ['1', '☝🏼', '✌🏼', '🤟🏼', '🖖🏼', '✋🏼', '👍🏼'];
     let txt1 = document.getElementById("p1Score");
     let txt2 = document.getElementById("p2Score");
     let txt3 = document.getElementById("p3Score");
+    let p1Card = document.getElementById("p1Card");
+    let p2Card = document.getElementById("p2Card");
+    let p3Card = document.getElementById("p3Card");
+    let userChoiceDisplay = document.getElementById("userChoiceDisplay");
+    let computerChoiceDisplay = document.getElementById("computerChoiceDisplay");
 
     if (currentPlayer === 1) {
         switch (userChoice) {
-            case "1":
-                if (("1" === "1") && (random === 1)) {
+            case "☝🏼":
+                if (("☝🏼" === "☝🏼") && (random === 1)) {
+                    p1Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount1 = count1;
                     txt1.innerText = lockCount1;
                     localStorage.setItem("firstScore", lockCount1);
                     currentPlayer = 2
                 } else {
                     txt1.innerText = count1 += 1;
+                    userChoiceDisplay.innerText = "☝🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p1Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "2":
-                if (("2" === "2") && (random === 2)) {
+            case "✌🏼":
+                if (("✌🏼" === "✌🏼") && (random === 2)) {
+                    p1Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount1 = count1;
                     txt1.innerText = lockCount1;
                     localStorage.setItem("firstScore", lockCount1);
                     currentPlayer = 2;
                 } else {
                     txt1.innerText = count1 += 2;
+                    userChoiceDisplay.innerText = "✌🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p1Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "3":
-                if (("3" === "3") && (random === 3)) {
+            case "🤟🏼":
+                if (("🤟🏼" === "🤟🏼") && (random === 3)) {
+                    p1Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount1 = count1;
                     txt1.innerText = lockCount1;
                     localStorage.setItem("firstScore", lockCount1);
                     currentPlayer = 2;
                 } else {
                     txt1.innerText = count1 += 3;
+                    userChoiceDisplay.innerText = "🤟🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p1Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "4":
-                if (("4" === "4") && (random === 4)) {
+            case "🖖🏼":
+                if (("🖖🏼" === "🖖🏼") && (random === 4)) {
+                    p1Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount1 = count1;
                     txt1.innerText = lockCount1;
                     localStorage.setItem("firstScore", lockCount1);
                     currentPlayer = 2;
                 } else {
                     txt1.innerText = count1 += 4;
+                    userChoiceDisplay.innerText = "🖖🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p1Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "5":
-                if (("5" === "5") && (random === 5)) {
+            case "✋🏼":
+                if (("✋🏼" === "✋🏼") && (random === 5)) {
+                    p1Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount1 = count1;
                     txt1.innerText = lockCount1;
                     localStorage.setItem("firstScore", lockCount1);
                     currentPlayer = 2;
                 } else {
                     txt1.innerText = count1 += 5;
+                    userChoiceDisplay.innerText = "✋🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p1Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "6":
-                if (("6" === "6") && (random === 6)) {
+            case "👍🏼":
+                if (("👍🏼" === "👍🏼") && (random === 6)) {
+                    p1Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount1 = count1;
                     txt1.innerText = lockCount1;
                     localStorage.setItem("firstScore", lockCount1);
                     currentPlayer = 2;
                 } else {
                     txt1.innerText = count1 += 6;
+                    userChoiceDisplay.innerText = "👍🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p1Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
         }
     } else if (currentPlayer === 2) {
         switch (userChoice) {
-            case "1":
-                if (("1" === "1") && (random === 1)) {
+            case "☝🏼":
+                if (("☝🏼" === "☝🏼") && (random === 1)) {
+                    p2Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount2 = count2;
                     txt2.innerText = lockCount2;
                     localStorage.setItem("secondScore", lockCount2);
                     currentPlayer = 3;
                 } else {
                     txt2.innerText = count2 += 1;
+                    userChoiceDisplay.innerText = "☝🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p2Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
 
                 break;
-            case "2":
-                if (("2" === "2") && (random === 2)) {
+            case "✌🏼":
+                if (("✌🏼" === "✌🏼") && (random === 2)) {
+                    p2Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount2 = count2;
                     txt2.innerText = lockCount2;
                     localStorage.setItem("secondScore", lockCount2);
                     currentPlayer = 3;
                 } else {
                     txt2.innerText = count2 += 2;
+                    userChoiceDisplay.innerText = "✌🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p2Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "3":
-                if (("3" === "3") && (random === 3)) {
+            case "🤟🏼":
+                if (("🤟🏼" === "🤟🏼") && (random === 3)) {
+                    p2Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount2 = count2;
                     txt2.innerText = lockCount2;
                     localStorage.setItem("secondScore", lockCount2);
                     currentPlayer = 3;
                 } else {
                     txt2.innerText = count2 += 3;
+                    userChoiceDisplay.innerText = "🤟🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p2Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "4":
-                if (("4" === "4") && (random === 4)) {
+            case "🖖🏼":
+                if (("🖖🏼" === "🖖🏼") && (random === 4)) {
+                    p2Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount2 = count2;
                     txt2.innerText = lockCount2;
                     localStorage.setItem("secondScore", lockCount2);
                     currentPlayer = 3;
                 } else {
                     txt2.innerText = count2 += 4;
+                    userChoiceDisplay.innerText = "🖖🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p2Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "5":
-                if (("5" === "5") && (random === 5)) {
+            case "✋🏼":
+                if (("✋🏼" === "✋🏼") && (random === 5)) {
+                    p2Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount2 = count2;
                     txt2.innerText = lockCount2;
                     localStorage.setItem("secondScore", lockCount2);
                     currentPlayer = 3;
                 } else {
                     txt2.innerText = count2 += 5;
+                    userChoiceDisplay.innerText = "✋🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p2Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "6":
-                if (("6" === "6") && (random === 6)) {
+            case "👍🏼":
+                if (("👍🏼" === "👍🏼") && (random === 6)) {
+                    p2Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount2 = count2;
                     txt2.innerText = lockCount2;
                     localStorage.setItem("secondScore", lockCount2);
                     currentPlayer = 3;
                 } else {
                     txt2.innerText = count2 += 6;
+                    userChoiceDisplay.innerText = "👍🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p2Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
         }
     } else if (currentPlayer === 3) {
         switch (userChoice) {
-            case "1":
-                if (("1" === "1") && (random === 1)) {
+            case "☝🏼":
+                if (("☝🏼" === "☝🏼") && (random === 1)) {
+                    p3Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount3 = count3;
                     txt3.innerText = lockCount3;
                     localStorage.setItem("thirdScore", lockCount3);
                     currentPlayer = 4;
                 } else {
                     txt3.innerText = count3 += 1;
+                    userChoiceDisplay.innerText = "☝🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p3Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
 
                 break;
-            case "2":
-                if (("2" === "2") && (random === 2)) {
+            case "✌🏼":
+                if (("✌🏼" === "✌🏼") && (random === 2)) {
+                    p3Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount3 = count3;
                     txt3.innerText = lockCount3;
                     localStorage.setItem("thirdScore", lockCount3);
                     currentPlayer = 4;
                 } else {
                     txt3.innerText = count3 += 2;
+                    userChoiceDisplay.innerText = "✌🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p3Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "3":
-                if (("3" === "3") && (random === 3)) {
+            case "🤟🏼":
+                if (("🤟🏼" === "🤟🏼") && (random === 3)) {
+                    p3Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount3 = count3;
                     txt3.innerText = lockCount3;
                     localStorage.setItem("thirdScore", lockCount3);
                     currentPlayer = 4;
                 } else {
                     txt3.innerText = count3 += 3;
+                    userChoiceDisplay.innerText = "🤟🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p3Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "4":
-                if (("4" === "4") && (random === 4)) {
+            case "🖖🏼":
+                if (("🖖🏼" === "🖖🏼") && (random === 4)) {
+                    p3Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount3 = count3;
                     txt3.innerText = lockCount3;
                     localStorage.setItem("thirdScore", lockCount3);
                     currentPlayer = 4;
                 } else {
                     txt3.innerText = count3 += 4;
+                    userChoiceDisplay.innerText = "🖖🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p3Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "5":
-                if (("5" === "5") && (random === 5)) {
+            case "✋🏼":
+                if (("✋🏼" === "✋🏼") && (random === 5)) {
+                    p3Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount3 = count3;
                     txt3.innerText = lockCount3;
                     localStorage.setItem("thirdScore", lockCount3);
                     currentPlayer = 4;
                 } else {
                     txt3.innerText = count3 += 5;
+                    userChoiceDisplay.innerText = "✋🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p3Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
-            case "6":
-                if (("6" === "6") && (random === 6)) {
+            case "👍🏼":
+                if (("👍🏼" === "👍🏼") && (random === 6)) {
+                    p3Card.style = "border-color: red; box-shadow: 0 0 18px toamto;";
                     lockCount3 = count3;
                     txt3.innerText = lockCount3;
                     localStorage.setItem("thirdScore", lockCount3);
                     currentPlayer = 4;
                 } else {
                     txt3.innerText = count3 += 6;
+                    userChoiceDisplay.innerText = "👍🏼";
+                    computerChoiceDisplay.innerText = computer[random];
+                    p3Card.style = "border-color: #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); transform: translateY(-2px);";
                 }
                 break;
         }
